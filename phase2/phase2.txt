@@ -1,0 +1,66 @@
+
+Day 2: The `useState` Hook (The Heart of React)
+
+React mein "State" ka matlab hota hai koi bhi aisa data jo waqt ke saath badal sakta hai (jaise counter, input field, ya
+active tab). Jab state badalti hai, React apne aap us component ko re-render kar deta hai.
+
+
+
+Syntax:
+```javascript
+const [data, setData] = useState(initialValue);
+```
+`data`: Current value (Variable).
+`setData`: Function jo value ko update karega.
+`initialValue`: Shuruat mein value kya hogi (0, "", true, etc.)
+
+---
+
+Aaj ka Level-Up Challenge: Interactive Fitness Tracker
+
+Humein ek aisa component banana hai jo real-time mein user ka input handle kare.
+
+Task Requirements:
+1. Step Counter: Ek counter banao jo '0' se shuru ho. Do buttons hon: "Add Step" aur "Reset".
+2. Workout Status: Ek button banao jisme likha ho "Go to Gym". Jab us par click ho, toh niche ek message aaye:
+"Status: Training... 🏋️" aur button ka text badal kar "Finish Session" ho jaye.
+3. React 19 Logic: Ek button lagao "Like Workout". Isme ek counter rakho. React 19 mein state updates bohot fast
+hote hain, toh dekhiye ki kya bina kisi lag ke UI update ho raha hai.
+
+---
+
+Code Hint (Try to write your own first):
+
+```jsx
+import { useState } from 'react';
+
+function FitnessTracker() {
+const [steps, setSteps] = useState(0);
+const [isGymming, setIsGymming] = useState(false);
+
+return (
+<div className="p-5 border rounded-lg">
+    <h2>Steps: {steps}</h2>
+    <button onClick={()=> setSteps(steps + 1)}>Add Step</button>
+    <button onClick={()=> setSteps(0)}>Reset</button>
+
+    <hr className="my-4" />
+
+    <button onClick={()=> setIsGymming(!isGymming)}>
+        {isGymming ? "Finish Session" : "Go to Gym"}
+    </button>
+    {isGymming && <p>Status: Training... 🏋️</p>}
+</div>
+);
+}
+```
+
+---
+
+Challenge for You:
+Is tracker mein ek "Burned Calories" ka state bhi add karo. Rule ye hai: Har 10 steps par 1 calorie burn hoti
+hai.
+(Hint: Aapko extra state ki zaroorat hai ya aap `steps` se hi calculate kar sakte ho?)
+
+Ise implement karke dekho, aur jab screen par button click karne se values badalne lagein, toh samajh lena aap Phase 2
+ke master banne ki raah par nikal chuke ho!
